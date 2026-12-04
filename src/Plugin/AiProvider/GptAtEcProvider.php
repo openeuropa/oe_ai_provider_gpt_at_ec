@@ -778,6 +778,9 @@ class GptAtEcProvider extends AiProviderClientBase implements ContainerFactoryPl
       unset($config['max_output_tokens']);
     }
 
+    // Only the Responses models have a reasoning effort.
+    unset($config['reasoning_effort']);
+
     return $config;
   }
 

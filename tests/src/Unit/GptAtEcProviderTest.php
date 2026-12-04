@@ -286,7 +286,12 @@ class GptAtEcProviderTest extends UnitTestCase {
    */
   public function testChatCompletionsPlainText(): void {
     $provider = $this->createProvider('chat/create.json');
-    $provider->setConfiguration(['max_output_tokens' => 0, 'top_p' => 0.0, 'temperature' => 0.0]);
+    $provider->setConfiguration([
+      'max_output_tokens' => 0,
+      'top_p' => 0.0,
+      'temperature' => 0.0,
+      'reasoning_effort' => 'xhigh',
+    ]);
     $output = $provider->chat('Hello', 'mistral-medium-3.5-128b-api');
 
     $this->assertSame('Hello!', $output->getNormalized()->getText());
