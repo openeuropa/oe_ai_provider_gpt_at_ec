@@ -277,10 +277,18 @@ class GptAtEcConfigForm extends ConfigFormBase {
    *
    * @return \Openeuropa\GptAtEcPhpClient\Client
    *   The client.
+   *
+   * @throws \RuntimeException
+   *   When the key has no value.
    */
   protected function getClient(KeyInterface $key): Client {
+    $api_key = $key->getKeyValue();
+    if ($api_key === NULL) {
+      throw new \RuntimeException('The key has no value.');
+    }
+
     return (new Factory())
-      ->withApiKey($key->getKeyValue())
+      ->withApiKey($api_key)
       ->withHttpClient($this->httpClient)
       ->make();
   }
